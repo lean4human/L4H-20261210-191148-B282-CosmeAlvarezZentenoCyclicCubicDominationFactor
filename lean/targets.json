@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-191148-B282-CosmeAlvarezZentenoCyclicCubicDominationFactor",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple graph $G=(V,E)$, a set $S\\subseteq V$ is dominating if every vertex outside $S$ has a neighbor in $S$. Its domination polynomial is\n$$D(G,X)=\\sum_{\\substack{S\\subseteq V\\\\ S\\text{ dominates }G}}X^{|S|}.$$\n\nDoes there exist a finite connected simple graph $G$ and a monic irreducible polynomial $p\\in\\mathbb{Q}[X]$ of degree $3$ such that $p$ divides $D(G,X)$ in $\\mathbb{Q}[X]$ and the Galois group of the splitting field of $p$ over $\\mathbb{Q}$ is isomorphic to $\\mathbb{Z}/3\\mathbb{Z}$?",
+          "title": "A cyclic cubic factor of a domination polynomial",
+          "value": "The cyclic case completes the realization problem for the two transitive Galois groups of cubic factors of domination polynomials."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 是有限简单图。若 $S\\subseteq V$ 之外的每个顶点都在 $S$ 中有邻点，则称 $S$ 为支配集。$G$ 的支配多项式定义为\n$$D(G,X)=\\sum_{\\substack{S\\subseteq V\\\\ S\\text{ 为 }G\\text{ 的支配集}}}X^{|S|}.$$\n\n是否存在有限连通简单图 $G$ 和首一不可约多项式 $p\\in\\mathbb{Q}[X]$，使得 $p$ 的次数为 $3$，$p$ 在 $\\mathbb{Q}[X]$ 中整除 $D(G,X)$，且 $p$ 在 $\\mathbb{Q}$ 上的分裂域的伽罗瓦群同构于 $\\mathbb{Z}/3\\mathbb{Z}$？",
+          "title": "支配多项式的循环三次因子",
+          "value": "循环群的情形补齐了支配多项式三次因子的两种传递伽罗瓦群的实现问题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "José Luis Cosme-Álvarez",
+          "Adrián Zenteno"
+        ],
+        "locator": "§6, opening of the proof of Proposition 6.3, p. 16. The definition of the domination polynomial is at the start of §4, p. 9.",
+        "path": "README.md",
+        "prior_credit": "Cosme-Álvarez and Zenteno posed the cyclic cubic factor question and give the three-leaf star for the $S_3$ case. TrureTuring’s fixed Lean theorem supplies a connected nine-vertex graph and a monic irreducible cubic divisor with Galois group cyclic of order $3$.",
+        "revision": "47a8af3965a1ceccaa12d4d143ff58180d73cd5e",
+        "sha256": "261ab07fff05423fef14262ad25f48312d802c169b1caca7f22f010f9d7fd539"
+      },
+      "state": "preparing",
+      "target_digest": "b185b7d1ba9d39e3a92a2cc8a59f573fd02aba106382e73742cd9663563d1711"
+    }
+  }
 }
