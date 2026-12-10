@@ -29,11 +29,11 @@
           "José Luis Cosme-Álvarez",
           "Adrián Zenteno"
         ],
-        "locator": "§6, opening of the proof of Proposition 6.3, p. 16. The definition of the domination polynomial is at the start of §4, p. 9.",
+        "locator": "§6, p. 16, Proposition 6.3 and the second sentence of its proof. The domination polynomial is defined in the opening paragraph of §4, p. 9.",
         "path": "README.md",
         "prior_credit": "Cosme-Álvarez and Zenteno posed the cyclic cubic factor question and give the three-leaf star for the $S_3$ case. TrureTuring’s fixed Lean theorem supplies a connected nine-vertex graph and a monic irreducible cubic divisor with Galois group cyclic of order $3$.",
-        "revision": "47a8af3965a1ceccaa12d4d143ff58180d73cd5e",
-        "sha256": "261ab07fff05423fef14262ad25f48312d802c169b1caca7f22f010f9d7fd539"
+        "revision": "3e24b4ea26f06e9a60449d28b422bcdc243e096f",
+        "sha256": "84329651eef0d9efc398aa79e9f2d5371b78e68c8f3223e5016f49addea616ea"
       },
       "state": "preparing",
       "target_digest": "b185b7d1ba9d39e3a92a2cc8a59f573fd02aba106382e73742cd9663563d1711"
