@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite connected simple graph $G$ and a monic irreducible polynomial $p\\in\\mathbb{Q}[X]$",
+      "id": "graph-domain",
+      "lean_fragment": "∃ (n : ℕ) (G : SimpleGraph (Fin n)) (p : ℚ[X]),\n    G.Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a set $S\\subseteq V$ is dominating if every vertex outside $S$ has a neighbor in $S$",
+      "id": "dominating-sets",
+      "lean_fragment": "fun S => ∀ v, v ∈ S ∨ ∃ w ∈ S, G.Adj v w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$D(G,X)=\\sum_{\\substack{S\\subseteq V\\\\ S\\text{ dominates }G}}X^{|S|}.$$",
+      "id": "domination-polynomial",
+      "lean_fragment": "exact ∑ S ∈ (Finset.univ : Finset (Fin n)).powerset.filter\n    (fun S => ∀ v, v ∈ S ∨ ∃ w ∈ S, G.Adj v w), (X : ℤ[X]) ^ S.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a monic irreducible polynomial $p\\in\\mathbb{Q}[X]$ of degree $3$ such that $p$ divides $D(G,X)$ in $\\mathbb{Q}[X]$",
+      "id": "irreducible-cubic-divisor",
+      "lean_fragment": "p.Monic ∧ p.natDegree = 3 ∧ Irreducible p ∧\n      p ∣ (cyclicCubicDominationPolynomial G).map (algebraMap ℤ ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the Galois group of the splitting field of $p$ over $\\mathbb{Q}$ is isomorphic to $\\mathbb{Z}/3\\mathbb{Z}$",
+      "id": "factor-splitting-field",
+      "lean_fragment": "Nat.card p.Gal = 3 ∧ IsCyclic p.Gal",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3e24b4ea26f06e9a60449d28b422bcdc243e096f",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses existence of a finite connected simple graph and a rational irreducible cubic divisor whose splitting-field group is cyclic of order three. The formalization enumerates dominating subsets and transports the integer coefficients to the rationals.",
+      "credit": "José Luis Cosme-Álvarez and Adrián Zenteno posed the question in arXiv:2611.37797v1, on page 16 in the second sentence of the proof of Proposition 6.3. The prior-solution reference credits the separate Trureturing theorem at 5f1bb01d92f79c036c93b564d2a7931573620ef4 for the nine-vertex witness.",
+      "motivation": "The Galois group of an irreducible rational cubic acts transitively on its three roots. The three-leaf star realizes the symmetric case in Proposition 6.3, whose proof explicitly leaves the cyclic case open.",
+      "statement": "For a finite simple graph $G=(V,E)$, a set $S\\subseteq V$ is dominating if every vertex outside $S$ has a neighbor in $S$. Its domination polynomial is\n$$D(G,X)=\\sum_{\\substack{S\\subseteq V\\\\ S\\text{ dominates }G}}X^{|S|}.$$\n\nDoes there exist a finite connected simple graph $G$ and a monic irreducible polynomial $p\\in\\mathbb{Q}[X]$ of degree $3$ such that $p$ divides $D(G,X)$ in $\\mathbb{Q}[X]$ and the Galois group of the splitting field of $p$ over $\\mathbb{Q}$ is isomorphic to $\\mathbb{Z}/3\\mathbb{Z}$?",
+      "title": "A cyclic cubic factor of a domination polynomial"
+    },
+    "zh": {
+      "contribution": "目标断言存在有限连通简单图及其支配多项式的有理不可约三次因子，且该因子的分裂域伽罗瓦群为三阶循环群。形式化先枚举支配集构造整数系数多项式，再将系数映到有理数域。",
+      "credit": "原提问者为 José Luis Cosme-Álvarez 与 Adrián Zenteno，原句见 arXiv:2611.37797v1 第 16 页命题 6.3 的证明第二句。Trureturing 固定提交 5f1bb01d92f79c036c93b564d2a7931573620ef4 的定理给出九顶点见证，已在先前解答引文中归功。",
+      "motivation": "有理数域上不可约三次因子的伽罗瓦群传递地作用于三根。命题 6.3 的证明以三叶星实现对称群，并在第二句明确留下循环群的情形。",
+      "statement": "设 $G=(V,E)$ 是有限简单图。若 $S\\subseteq V$ 之外的每个顶点都在 $S$ 中有邻点，则称 $S$ 为支配集。$G$ 的支配多项式定义为\n$$D(G,X)=\\sum_{\\substack{S\\subseteq V\\\\ S\\text{ 为 }G\\text{ 的支配集}}}X^{|S|}.$$\n\n是否存在有限连通简单图 $G$ 和首一不可约多项式 $p\\in\\mathbb{Q}[X]$，使得 $p$ 的次数为 $3$，$p$ 在 $\\mathbb{Q}[X]$ 中整除 $D(G,X)$，且 $p$ 在 $\\mathbb{Q}$ 上的分裂域的伽罗瓦群同构于 $\\mathbb{Z}/3\\mathbb{Z}$？",
+      "title": "支配多项式的循环三次因子"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-191148-B282-CosmeAlvarezZentenoCyclicCubicDominationFactor",
+  "review_scope": {
+    "boundary_cases": "Connectedness requires a nonempty graph. Every vertex set dominates itself, subsets smaller than the domination number contribute zero to their size coefficient, and monicity with degree three forces the chosen factor to be nonzero.",
+    "correspondence": {
+      "conclusion": "There exists such a graph and cubic factor with splitting-field Galois group isomorphic to the cyclic group of order three.",
+      "correspondence": "Relabel the vertices by Fin n and enumerate all dominating subsets of that finite set. The coefficient map embeds the integer polynomial into the rational polynomial ring. The two final conjuncts express the group isomorphism type.",
+      "definitions": "Page 9, Section 4 defines domination via neighbors of vertices outside the chosen subset and defines the polynomial by counts at each size. Page 1 defines the group of a rational polynomial as the automorphism group of its splitting field over the rationals.",
+      "hypotheses": "One finite connected simple graph provides the polynomial. The selected rational factor is irreducible of degree three. Scaling by its nonzero leading coefficient gives a monic representative with the same degree, divisibility and splitting field.",
+      "reviewer": "site-review-E5y5jtBdkxZIJR220C_aj12jX3treQrC1oaqL2q2H5I",
+      "scope": "This is the degree-three factor case explicitly identified on page 16. Question 4 on page 15 asks for the group of the whole domination polynomial. The alternating quartic case has its own source paragraph on page 16.",
+      "source_statement": "Page 16, Proposition 6.3 and the second sentence of its proof explicitly leave open realization of the cyclic transitive group on three roots by an irreducible domination-polynomial factor of a connected graph."
+    },
+    "dependencies": "The target uses Mathlib connectivity, finite powersets, polynomial operations and splitting-field Galois groups. The separate proof wrapper uses the fixed upstream existence theorem and the equivalence of the two domination-polynomial definitions.",
+    "domains": "The vertex count ranges over natural numbers, the graph over simple graphs on Fin n, and the factor over rational polynomials in one indeterminate. The domination polynomial originates in the integer polynomial ring.",
+    "nonvacuity": "The fixed prior-solution declaration supplies a connected graph on nine vertices and a monic irreducible cubic meeting every divisibility and Galois-group conjunct.",
+    "preparer": "site-publication-3e24b4ea26f06e9a60449d28b422bcdc243e096f",
+    "reviewer": "site-review-E5y5jtBdkxZIJR220C_aj12jX3treQrC1oaqL2q2H5I",
+    "source_sha256": "84329651eef0d9efc398aa79e9f2d5371b78e68c8f3223e5016f49addea616ea",
+    "target_digest": "b185b7d1ba9d39e3a92a2cc8a59f573fd02aba106382e73742cd9663563d1711"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José Luis Cosme-Álvarez",
+      "Adrián Zenteno"
+    ],
+    "locator": "§6, p. 16, Proposition 6.3 and the second sentence of its proof. The domination polynomial is defined in the opening paragraph of §4, p. 9.",
+    "path": "README.md",
+    "prior_credit": "Cosme-Álvarez and Zenteno posed the cyclic cubic factor question and give the three-leaf star for the $S_3$ case. TrureTuring’s fixed Lean theorem supplies a connected nine-vertex graph and a monic irreducible cubic divisor with Galois group cyclic of order $3$.",
+    "revision": "3e24b4ea26f06e9a60449d28b422bcdc243e096f",
+    "sha256": "84329651eef0d9efc398aa79e9f2d5371b78e68c8f3223e5016f49addea616ea"
+  },
+  "source_digest": "84329651eef0d9efc398aa79e9f2d5371b78e68c8f3223e5016f49addea616ea",
+  "sources": {
+    "README.md": {
+      "sha256": "84329651eef0d9efc398aa79e9f2d5371b78e68c8f3223e5016f49addea616ea"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.BigOperators\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.FieldTheory.PolynomialGaloisGroup\nimport Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup\n\nopen Polynomial\nopen scoped BigOperators\n\nnoncomputable def cyclicCubicDominationPolynomial {n : ℕ}\n    (G : SimpleGraph (Fin n)) : ℤ[X] := by\n  classical\n  exact ∑ S ∈ (Finset.univ : Finset (Fin n)).powerset.filter\n    (fun S => ∀ v, v ∈ S ∨ ∃ w ∈ S, G.Adj v w), (X : ℤ[X]) ^ S.card\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (p : ℚ[X]),\n    G.Connected ∧ p.Monic ∧ p.natDegree = 3 ∧ Irreducible p ∧\n      p ∣ (cyclicCubicDominationPolynomial G).map (algebraMap ℤ ℚ) ∧\n      Nat.card p.Gal = 3 ∧ IsCyclic p.Gal\n",
+    "state": "preparing",
+    "target_digest": "b185b7d1ba9d39e3a92a2cc8a59f573fd02aba106382e73742cd9663563d1711"
+  },
+  "target_id": "proposition"
+}

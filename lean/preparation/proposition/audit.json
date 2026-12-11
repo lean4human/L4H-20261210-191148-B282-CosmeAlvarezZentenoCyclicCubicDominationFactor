@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The nonempty requirement in Connected excludes Fin 0. The original problem allows any positive graph order.",
+      "clause": "graph-domain",
+      "conclusion": "The proposition requires one connected finite simple graph supporting the chosen cubic factor.",
+      "definitions": "A finite vertex set is in bijection with Fin n. SimpleGraph models edges by an irreflexive symmetric relation, with at most one edge per pair.",
+      "dependencies": "The target uses the finite type Fin n and Mathlib SimpleGraph.Connected for graph connectivity.",
+      "hypotheses": "Connectivity applies to the graph whose domination polynomial occurs in the divisibility condition.",
+      "nonvacuity": "The prior-solution declaration witnesses the graph condition on Fin 9 together with the required cubic.",
+      "quantifiers": "The existential binds the natural number n, a graph on Fin n, and the rational polynomial p in a single witness.",
+      "scope_and_credit": "The connected setting comes from Proposition 6.3 and the finite simple graph convention from Section 4 of Cosme-Álvarez and Zenteno.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the full vertex set the membership disjunct holds everywhere. On a nonempty graph the empty subset fails the test.",
+      "clause": "dominating-sets",
+      "conclusion": "A candidate contributes to the sum exactly when every vertex outside it has a neighbor in it.",
+      "definitions": "The disjunction permits membership of v itself or adjacency to a vertex of S. This is the closed-neighborhood condition for a dominating set.",
+      "dependencies": "Finset.powerset enumerates the subsets and Finset.filter implements the vertex condition using G.Adj.",
+      "hypotheses": "Each candidate is a subset of the same vertex set, and adjacency is taken in the graph G.",
+      "nonvacuity": "The full vertex set is always among the filtered subsets, including for the fixed nine-vertex witness.",
+      "quantifiers": "For each candidate subset S, every vertex v is considered. A vertex outside S requires some adjacent vertex w belonging to S.",
+      "scope_and_credit": "The opening paragraph on page 9 gives the definition of dominating subset used by Cosme-Álvarez and Zenteno.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Sizes below the domination number contribute zero. The full set contributes one term of degree equal to the graph order.",
+      "clause": "domination-polynomial",
+      "conclusion": "The finite sum is the same polynomial as the source sum by cardinality, and is mapped to the rationals for division.",
+      "definitions": "The term X raised to S.card records its size. Grouping terms by that size yields the source coefficient d_k(G).",
+      "dependencies": "The implementation uses a finite sum over the filtered powerset and powers of the integer polynomial indeterminate X.",
+      "hypotheses": "Only subsets of the full finite vertex set which satisfy the domination predicate occur in the integer polynomial.",
+      "nonvacuity": "The full vertex set gives a nonzero coefficient at the graph order, so this polynomial is nonzero for every graph witness.",
+      "quantifiers": "The summation ranges over all dominating subsets of the chosen finite graph, with each subset contributing once.",
+      "scope_and_credit": "The coefficient definition is on page 9. The subset-sum presentation is the equivalent formulation adopted in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Monicity and degree three exclude zero and constants. Multiplication by a nonzero rational unit preserves irreducibility, roots and factorhood.",
+      "clause": "irreducible-cubic-divisor",
+      "conclusion": "The target requires a rational monic irreducible cubic dividing D(G,X). A nonzero rational leading coefficient can be scaled to one by a unit.",
+      "definitions": "The polynomial’s natural degree equals ordinary degree for this nonzero polynomial. The integer polynomial is mapped into the rational polynomial ring.",
+      "dependencies": "The clause uses Mathlib polynomial monicity, natural degree and irreducibility together with the integer-to-rational coefficient map.",
+      "hypotheses": "The right side of the divisibility relation is the chosen graph’s domination polynomial with rational coefficients.",
+      "nonvacuity": "The fixed upstream theorem supplies a polynomial meeting exactly these conjuncts for the connected nine-vertex graph.",
+      "quantifiers": "The existentially selected p is a single rational polynomial satisfying monicity, degree three, irreducibility and divisibility jointly.",
+      "scope_and_credit": "The factor and cubic degree come from page 16 of the paper. Monicity is a normalization of the rational factor and the witness is from Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive value Nat.card p.Gal = 3 forces the group to be finite and excludes the trivial group.",
+      "clause": "factor-splitting-field",
+      "conclusion": "Cardinality three and cyclicity together characterize the isomorphism type of the cyclic group of order three.",
+      "definitions": "The polynomial Galois group p.Gal is the automorphism group of the splitting field of p over its coefficient field, here the rationals.",
+      "dependencies": "Mathlib Polynomial.Gal, Nat.card and IsCyclic encode the two group properties over the rational base field.",
+      "hypotheses": "The cubic is irreducible over a characteristic-zero field, so it is separable and its Galois group acts faithfully and transitively on the three roots.",
+      "nonvacuity": "The upstream witness theorem supplies both cardinality three and cyclicity for the splitting field of its cubic factor.",
+      "quantifiers": "The two group conjuncts are evaluated for the same existentially chosen p that satisfies the cubic-divisibility conditions.",
+      "scope_and_credit": "The question is the cyclic cubic case explicitly left open in the proof of Proposition 6.3. The whole-polynomial C3 realization is the independent second sentence of Question 4.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0a3b6eb350bdb2abbd43061a4c99c8bbb1a5ed398c92cd6fb30b1d7f4849beaf",
+  "repository": "lean4human/L4H-20261210-191148-B282-CosmeAlvarezZentenoCyclicCubicDominationFactor",
+  "reviewer_operation": "site-review-E5y5jtBdkxZIJR220C_aj12jX3treQrC1oaqL2q2H5I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete existence question follows from the statement of Proposition 6.3 and the explicit open cyclic cubic case in its proof on page 16. The source definition on page 9 supplies exactly the dominating subsets and their degree weights, and page 1 supplies the rational splitting-field group. Relabeling any finite vertex set, grouping the subset sum by size and normalizing the factor by a rational unit give reversible translations. In degree three the faithful transitive root action identifies the cyclic group of order three with A3. The five clauses cover the graph domain, domination predicate, polynomial, cubic divisor and splitting-field group. The fixed nine-vertex declaration answers the full existential proposition in the affirmative.",
+  "source_digest": "84329651eef0d9efc398aa79e9f2d5371b78e68c8f3223e5016f49addea616ea",
+  "target_id": "proposition"
+}
